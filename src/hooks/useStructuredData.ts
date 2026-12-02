@@ -22,7 +22,7 @@ export const useProductStructuredData = () => {
           description: p.description,
           brand: { '@type': 'Brand', name: 'Potatopia' },
           category: 'Potato chips',
-          image: `https://potatopia.com${FLAVOR_BY_ID[p.flavorId].images.front}`,
+          image: `https://potatopia-store.vercel.app${FLAVOR_BY_ID[p.flavorId].images.front}`,
         },
       })),
     });
