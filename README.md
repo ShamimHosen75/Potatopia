@@ -2,6 +2,8 @@
 
 Immersive 3D potato-chips shop: a curved flavor carousel hero, scroll-driven 3D packet story, nine flavor themes, build-your-own 3-pack, hanging product rail, a chips-pouring scene with a glass bowl, and a frontend-only Cash on Delivery / WhatsApp checkout.
 
+Live: https://potatopia-store.vercel.app
+
 > All product names, prices, sizes and packaging are **editable demonstration content**. Packaging is original, generated artwork; back-of-pack data is clearly marked illustrative.
 
 ## Quick start

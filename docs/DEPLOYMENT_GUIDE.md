@@ -20,6 +20,7 @@ Copy `.env.example` → `.env` (or set in the host's dashboard):
 `netlify.toml` is included (same build/output).
 
 ## Before going public
-Replace demo prices and data, set the WhatsApp number, update `canonical`, `og:url`, `robots.txt` and `sitemap.xml` if the domain is not potatopia.com, add privacy/terms pages, and run Lighthouse on the deployed URL.
+Replace demo prices and data, set the WhatsApp number, add privacy/terms pages, and run Lighthouse on the deployed URL. If the site moves to a custom domain, update `canonical`, `og:url`, the JSON-LD URLs in `index.html`, `useStructuredData.ts`, `BRAND.domain`, `robots.txt` and `sitemap.xml`.
 
-Nothing has been deployed from this work; deployment needs the owner's go-ahead.
+## Current deployment
+Live at https://potatopia-store.vercel.app (Vercel project `potatopia`, Git-linked; every push to `main` deploys to production). Vercel Authentication protects preview deployments only.
