@@ -5,7 +5,7 @@ import { useBasketStore } from '../../stores/basketStore.ts';
 import { useUiStore } from '../../stores/uiStore.ts';
 import { itemCount } from '../../utils/pricing.ts';
 
-export const NAV = [
+const NAV = [
   { id: 'home', label: 'Home' },
   { id: 'crunch', label: 'The Crunch' },
   { id: 'flavors', label: 'Flavors' },
@@ -77,7 +77,12 @@ export const Header = () => {
           <a href="#build" className="btn btn-red btn-sm header-cta">
             Build Your Pack
           </a>
-          <button className="icon-btn menu-btn" onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu}>
+          <button
+            className="icon-btn menu-btn"
+            onClick={() => setMenu(true)}
+            aria-label="Open menu"
+            aria-expanded={menu}
+          >
             <Menu size={18} />
           </button>
         </div>
@@ -92,7 +97,12 @@ export const Header = () => {
               {n.label}
             </a>
           ))}
-          <a href="#build" className="btn btn-red" style={{ marginTop: 24, fontFamily: 'var(--font-body)', fontSize: 16 }} onClick={() => setMenu(false)}>
+          <a
+            href="#build"
+            className="btn btn-red"
+            style={{ marginTop: 24, fontFamily: 'var(--font-body)', fontSize: 16 }}
+            onClick={() => setMenu(false)}
+          >
             Build Your Pack
           </a>
         </div>

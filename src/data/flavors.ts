@@ -151,8 +151,9 @@ export const FLAVORS: Flavor[] = [
   },
 ];
 
-export const FLAVOR_BY_ID: Record<FlavorId, Flavor> = Object.fromEntries(
-  FLAVORS.map((f) => [f.id, f]),
-) as Record<FlavorId, Flavor>;
+export const FLAVOR_BY_ID: Record<FlavorId, Flavor> = Object.fromEntries(FLAVORS.map((f) => [f.id, f])) as Record<
+  FlavorId,
+  Flavor
+>;
 
 export const getFlavor = (id: FlavorId): Flavor => FLAVOR_BY_ID[id];

@@ -102,8 +102,17 @@ export const Hero = ({ ready }: { ready: boolean }) => {
     const tl = gsap.timeline();
     tl.to(el, { yPercent: -35, opacity: 0, filter: 'blur(8px)', duration: 0.32, ease: 'power2.in' })
       .add(() => setShown(active))
-      .fromTo(el, { yPercent: 60, opacity: 0, filter: 'blur(8px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 0.6, ease: 'power3.out' });
-    if (ringRef.current) gsap.fromTo(ringRef.current.children, { scale: 0.94 }, { scale: 1, duration: 1.1, ease: 'elastic.out(1, 0.6)', stagger: 0.05 });
+      .fromTo(
+        el,
+        { yPercent: 60, opacity: 0, filter: 'blur(8px)' },
+        { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 0.6, ease: 'power3.out' },
+      );
+    if (ringRef.current)
+      gsap.fromTo(
+        ringRef.current.children,
+        { scale: 0.94 },
+        { scale: 1, duration: 1.1, ease: 'elastic.out(1, 0.6)', stagger: 0.05 },
+      );
     return () => {
       tl.kill();
     };
@@ -119,15 +128,12 @@ export const Hero = ({ ready }: { ready: boolean }) => {
     return () => window.clearInterval(id);
   }, [autoplay, paused, ready]);
 
-  const interact = useCallback(
-    (fn: () => void, how: string) => {
-      setAutoplay(false);
-      fn();
-      track('hero_interaction', { how });
-      track('select_flavor', { flavor: FLAVORS[useFlavorStore.getState().active].id });
-    },
-    [],
-  );
+  const interact = useCallback((fn: () => void, how: string) => {
+    setAutoplay(false);
+    fn();
+    track('hero_interaction', { how });
+    track('select_flavor', { flavor: FLAVORS[useFlavorStore.getState().active].id });
+  }, []);
 
   // Swipe / drag.
   const drag = useRef<{ x: number; y: number; id: number } | null>(null);
@@ -159,7 +165,10 @@ export const Hero = ({ ready }: { ready: boolean }) => {
   };
 
   const f = FLAVORS[shown];
-  const titleSize = layout.bagWidth < 200 && window.innerWidth < 768 ? 'clamp(40px, 12vw, 64px)' : `clamp(44px, ${Math.round(layout.bagWidth * 0.27)}px, 7.5vw)`;
+  const titleSize =
+    layout.bagWidth < 200 && window.innerWidth < 768
+      ? 'clamp(40px, 12vw, 64px)'
+      : `clamp(44px, ${Math.round(layout.bagWidth * 0.27)}px, 7.5vw)`;
 
   return (
     <section
@@ -233,7 +242,11 @@ export const Hero = ({ ready }: { ready: boolean }) => {
           <button className="icon-btn" onClick={() => interact(prev, 'arrow')} aria-label="Previous flavor">
             <ArrowLeft size={16} />
           </button>
-          <button className="icon-btn shop" onClick={() => openQuickView(FLAVORS[active].id)} aria-label={`Shop ${FLAVORS[active].productName}`}>
+          <button
+            className="icon-btn shop"
+            onClick={() => openQuickView(FLAVORS[active].id)}
+            aria-label={`Shop ${FLAVORS[active].productName}`}
+          >
             <ArrowUpRight size={18} />
           </button>
           <button className="icon-btn" onClick={() => interact(next, 'arrow')} aria-label="Next flavor">
@@ -243,7 +256,11 @@ export const Hero = ({ ready }: { ready: boolean }) => {
       </div>
 
       <div className="hero-meta bl" style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-        <a href="#crunch" className="label" style={{ color: 'inherit', textDecoration: 'none', display: 'flex', gap: 6, alignItems: 'center' }}>
+        <a
+          href="#crunch"
+          className="label"
+          style={{ color: 'inherit', textDecoration: 'none', display: 'flex', gap: 6, alignItems: 'center' }}
+        >
           Scroll to explore <ArrowDown size={12} />
         </a>
       </div>

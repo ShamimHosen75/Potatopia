@@ -32,7 +32,9 @@ export const BasketDrawer = () => {
         </div>
         <div className="drawer-body">
           {lines.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '60px 10px', display: 'grid', gap: 12, justifyItems: 'center' }}>
+            <div
+              style={{ textAlign: 'center', padding: '60px 10px', display: 'grid', gap: 12, justifyItems: 'center' }}
+            >
               <ShoppingBasket size={36} />
               <p style={{ fontWeight: 800, margin: 0 }}>Your basket is empty.</p>
               <p className="note">Pick a flavour or build a 3-pack to get crunching.</p>
@@ -49,7 +51,8 @@ export const BasketDrawer = () => {
                     <>
                       <h3>{getProduct(l.productId)?.name}</h3>
                       <div className="sub">
-                        {FLAVOR_BY_ID[getProduct(l.productId)!.flavorId].flavorName} · {getVariant(l.productId, l.variantId)?.size}
+                        {FLAVOR_BY_ID[getProduct(l.productId)!.flavorId].flavorName} ·{' '}
+                        {getVariant(l.productId, l.variantId)?.size}
                         <br />
                         {formatMoney(lineUnitPrice(l))} each
                       </div>
@@ -68,7 +71,10 @@ export const BasketDrawer = () => {
                     </>
                   )}
                   <div className="qty" role="group" aria-label="Quantity">
-                    <button onClick={() => (l.quantity <= 1 ? removeLine(l.key) : setQuantity(l.key, l.quantity - 1))} aria-label="Decrease quantity">
+                    <button
+                      onClick={() => (l.quantity <= 1 ? removeLine(l.key) : setQuantity(l.key, l.quantity - 1))}
+                      aria-label="Decrease quantity"
+                    >
                       <Minus size={13} />
                     </button>
                     <span aria-live="polite">{l.quantity}</span>

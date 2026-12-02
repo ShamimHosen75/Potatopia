@@ -11,7 +11,9 @@ export const BasketPill = () => {
   const open = useUiStore((s) => s.openBasket);
   const hidden = useUiStore((s) => s.basketOpen || s.checkoutOpen);
   if (!lines.length || hidden) return null;
-  const ids = lines.flatMap((l) => (l.kind === 'product' ? [l.productId] : l.slots.map((s) => s.productId))).slice(0, 3);
+  const ids = lines
+    .flatMap((l) => (l.kind === 'product' ? [l.productId] : l.slots.map((s) => s.productId)))
+    .slice(0, 3);
   return (
     <button className="basket-pill" onClick={open} aria-label="Open basket">
       <span className="thumbs" aria-hidden>

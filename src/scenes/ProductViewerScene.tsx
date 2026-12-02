@@ -68,7 +68,12 @@ const Rig = ({ flavor, control }: { flavor: Flavor; control: ViewerControl }) =>
 
 export default function ProductViewerScene({ flavor, control }: { flavor: Flavor; control: ViewerControl }) {
   return (
-    <Canvas dpr={[1, 2]} camera={{ position: [0, 0, 5.2], fov: 35 }} gl={{ alpha: true, antialias: true }} aria-label={`3D view of ${flavor.productName}`}>
+    <Canvas
+      dpr={[1, 2]}
+      camera={{ position: [0, 0, 5.2], fov: 35 }}
+      gl={{ alpha: true, antialias: true }}
+      aria-label={`3D view of ${flavor.productName}`}
+    >
       <LightingRig />
       <Suspense fallback={null}>
         <Rig flavor={flavor} control={control} />

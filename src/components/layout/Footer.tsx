@@ -14,7 +14,16 @@ export const Footer = () => {
       <div className="footer-grid">
         <div>
           <img src={BRAND.logo.full} alt="Potatopia" width={180} style={{ height: 'auto' }} loading="lazy" />
-          <p style={{ fontFamily: 'var(--font-display)', textTransform: 'uppercase', fontSize: 22, margin: '12px 0 6px' }}>{BRAND.slogan}</p>
+          <p
+            style={{
+              fontFamily: 'var(--font-display)',
+              textTransform: 'uppercase',
+              fontSize: 22,
+              margin: '12px 0 6px',
+            }}
+          >
+            {BRAND.slogan}
+          </p>
           <p className="note">{BRAND.tagline}</p>
         </div>
         <div>
@@ -35,17 +44,33 @@ export const Footer = () => {
         <div>
           <h4>Shop</h4>
           <ul>
-            <li><a href="#build">Build your 3-pack</a></li>
-            <li><a href="#pick">Pick your crunch</a></li>
-            <li><a href="#faq">How to order</a></li>
-            <li><a href="#faq">Delivery information</a></li>
-            <li><a href="#faq">FAQs</a></li>
+            <li>
+              <a href="#build">Build your 3-pack</a>
+            </li>
+            <li>
+              <a href="#pick">Pick your crunch</a>
+            </li>
+            <li>
+              <a href="#faq">How to order</a>
+            </li>
+            <li>
+              <a href="#faq">Delivery information</a>
+            </li>
+            <li>
+              <a href="#faq">FAQs</a>
+            </li>
           </ul>
         </div>
         <div>
           <h4>Contact</h4>
           <ul>
-            <li>{BRAND.contactEmail ? <a href={`mailto:${BRAND.contactEmail}`}>{BRAND.contactEmail}</a> : <span className="note">Contact details coming soon</span>}</li>
+            <li>
+              {BRAND.contactEmail ? (
+                <a href={`mailto:${BRAND.contactEmail}`}>{BRAND.contactEmail}</a>
+              ) : (
+                <span className="note">Contact details coming soon</span>
+              )}
+            </li>
             {BRAND.social.map((s) =>
               s.href ? (
                 <li key={s.label}>
@@ -63,7 +88,9 @@ export const Footer = () => {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© {year} Potatopia. All rights reserved. Product names, prices and packaging shown are demonstration content.</span>
+        <span>
+          © {year} Potatopia. All rights reserved. Product names, prices and packaging shown are demonstration content.
+        </span>
         <span style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
           <span>Privacy policy (coming soon)</span>
           <span>Terms &amp; conditions (coming soon)</span>

@@ -15,7 +15,9 @@ export const productLineTotal = (productId: string, variantId: string, quantity:
   return v.price * clampQuantity(quantity);
 };
 
-export const isValidBundle = (slots: readonly (BundleSlot | null | undefined)[]): slots is [BundleSlot, BundleSlot, BundleSlot] =>
+export const isValidBundle = (
+  slots: readonly (BundleSlot | null | undefined)[],
+): slots is [BundleSlot, BundleSlot, BundleSlot] =>
   slots.length === 3 && slots.every((s) => !!s && !!getProduct(s.productId) && !!getVariant(s.productId, s.variantId));
 
 /** Sum of the selected packet prices (any number of filled slots). */

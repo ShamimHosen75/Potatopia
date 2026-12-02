@@ -15,10 +15,30 @@ const ProductStoryScene = lazy(() => import('../scenes/ProductStoryScene.tsx'));
 
 /** Brand storytelling copy (not claims about real production processes). */
 const CHAPTERS = [
-  { eyebrow: 'The good stuff', title: ['Big crunch.', 'Begins small.'], body: 'Every bag starts with a simple idea: golden potatoes and a whole lot of fun.', side: ['01 / The bag', 'Sealed up and', 'ready to go.'] },
-  { eyebrow: 'Slice it thin', title: ['Sliced for', 'the perfect bite.'], body: 'Thin, curved, golden. The shape that makes the crunch.', side: ['02 / The slice', 'Paper-thin.', 'Big crunch.'] },
-  { eyebrow: 'Season it', title: ['A little spice.', 'A lot of character.'], body: 'Each flavour brings its own personality to the party.', side: ['03 / The flavour', 'Bold by', 'design.'] },
-  { eyebrow: 'Open it up', title: ['Flavour that', 'comes alive.'], body: 'Rip it open, share it round. Good vibes, great crunch.', side: ['04 / The moment', 'Made for', 'sharing.'] },
+  {
+    eyebrow: 'The good stuff',
+    title: ['Big crunch.', 'Begins small.'],
+    body: 'Every bag starts with a simple idea: golden potatoes and a whole lot of fun.',
+    side: ['01 / The bag', 'Sealed up and', 'ready to go.'],
+  },
+  {
+    eyebrow: 'Slice it thin',
+    title: ['Sliced for', 'the perfect bite.'],
+    body: 'Thin, curved, golden. The shape that makes the crunch.',
+    side: ['02 / The slice', 'Paper-thin.', 'Big crunch.'],
+  },
+  {
+    eyebrow: 'Season it',
+    title: ['A little spice.', 'A lot of character.'],
+    body: 'Each flavour brings its own personality to the party.',
+    side: ['03 / The flavour', 'Bold by', 'design.'],
+  },
+  {
+    eyebrow: 'Open it up',
+    title: ['Flavour that', 'comes alive.'],
+    body: 'Rip it open, share it round. Good vibes, great crunch.',
+    side: ['04 / The moment', 'Made for', 'sharing.'],
+  },
 ];
 
 export const ProductStory = () => {
@@ -67,10 +87,25 @@ export const ProductStory = () => {
     window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
   };
 
-  const fallback = <img className="story-fallback" src={flavor.images.front} alt={`${flavor.productName} packet`} style={{ transform: `translate(-50%,-50%) rotate(${[-6, 4, -3, 8][chapter]}deg)` }} />;
+  const fallback = (
+    <img
+      className="story-fallback"
+      src={flavor.images.front}
+      alt={`${flavor.productName} packet`}
+      style={{ transform: `translate(-50%,-50%) rotate(${[-6, 4, -3, 8][chapter]}deg)` }}
+    />
+  );
 
   return (
-    <section id="crunch" ref={outer} className="story" data-nav-tone="flavor" data-nav="crunch" style={{ height: mobile ? '360vh' : '420vh' }} aria-label="The crunch story">
+    <section
+      id="crunch"
+      ref={outer}
+      className="story"
+      data-nav-tone="flavor"
+      data-nav="crunch"
+      style={{ height: mobile ? '360vh' : '420vh' }}
+      aria-label="The crunch story"
+    >
       <div ref={pin} className="story-pin" style={{ position: 'sticky', top: 0 }}>
         <div className="story-bigindex" aria-hidden>
           0{chapter + 1}
@@ -99,7 +134,11 @@ export const ProductStory = () => {
         </div>
         <div className="story-side" aria-hidden>
           {CHAPTERS.map((c, k) => (
-            <div key={k} ref={(el) => (sideRefs.current[k] = el)} style={{ position: 'absolute', top: 0, transform: 'translateY(-50%)', opacity: 0 }}>
+            <div
+              key={k}
+              ref={(el) => (sideRefs.current[k] = el)}
+              style={{ position: 'absolute', top: 0, transform: 'translateY(-50%)', opacity: 0 }}
+            >
               <p className="label" style={{ margin: '0 0 8px', opacity: 0.7 }}>
                 — {c.side[0]}
               </p>
@@ -113,14 +152,25 @@ export const ProductStory = () => {
         </div>
         <nav className="story-nav" aria-label="Story chapters">
           {CHAPTERS.map((c, k) => (
-            <button key={k} aria-current={chapter === k ? 'true' : undefined} aria-label={`Chapter ${k + 1}: ${c.title.join(' ')}`} onClick={() => goTo(k)}>
+            <button
+              key={k}
+              aria-current={chapter === k ? 'true' : undefined}
+              aria-label={`Chapter ${k + 1}: ${c.title.join(' ')}`}
+              onClick={() => goTo(k)}
+            >
               <span>{k + 1}</span>
             </button>
           ))}
         </nav>
         <div className="story-foot">
-          <span className="label">{flavor.productName} · {flavor.flavorName}</span>
-          <button className="btn btn-sm" style={{ background: 'var(--flavor-text)', color: 'var(--flavor-bg)' }} onClick={() => openQuickView(flavor.id)}>
+          <span className="label">
+            {flavor.productName} · {flavor.flavorName}
+          </span>
+          <button
+            className="btn btn-sm"
+            style={{ background: 'var(--flavor-text)', color: 'var(--flavor-bg)' }}
+            onClick={() => openQuickView(flavor.id)}
+          >
             <Box size={14} /> Inspect the packet in 3D
           </button>
         </div>

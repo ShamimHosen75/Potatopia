@@ -67,7 +67,15 @@ export const ThreePackBuilder = () => {
   const onRemove = (i: number) => {
     const img = slotImgs.current[i];
     if (!img || reduced) return remove(i);
-    gsap.to(img, { y: 120, rotation: 25, opacity: 0, scale: 0.8, duration: 0.4, ease: 'power2.in', onComplete: () => remove(i) });
+    gsap.to(img, {
+      y: 120,
+      rotation: 25,
+      opacity: 0,
+      scale: 0.8,
+      duration: 0.4,
+      ease: 'power2.in',
+      onComplete: () => remove(i),
+    });
   };
 
   const onAdd = () => {
@@ -76,7 +84,14 @@ export const ThreePackBuilder = () => {
       track('bundle_create', { slots: slots.map((s) => s.productId) });
       toast('Your 3-pack is in the basket');
       if (!reduced) {
-        gsap.to(slotImgs.current, { y: -40, opacity: 0, stagger: 0.08, duration: 0.45, ease: 'power2.in', onComplete: reset });
+        gsap.to(slotImgs.current, {
+          y: -40,
+          opacity: 0,
+          stagger: 0.08,
+          duration: 0.45,
+          ease: 'power2.in',
+          onComplete: reset,
+        });
       } else reset();
     }
   };
@@ -102,9 +117,15 @@ export const ThreePackBuilder = () => {
           <div className="picker" role="group" aria-label="Choose flavors for your 3-pack">
             {FLAVORS.map((f) => {
               const n = slots.filter((s) => s?.productId === f.id).length;
-              const disabled = (complete && replaceIdx === null) || (!STORE.bundleAllowDuplicates && n > 0 && replaceIdx === null);
+              const disabled =
+                (complete && replaceIdx === null) || (!STORE.bundleAllowDuplicates && n > 0 && replaceIdx === null);
               return (
-                <button key={f.id} onClick={(e) => pick(f.id, e)} disabled={disabled} aria-label={`Add ${f.productName} to 3-pack${n ? `, ${n} selected` : ''}`}>
+                <button
+                  key={f.id}
+                  onClick={(e) => pick(f.id, e)}
+                  disabled={disabled}
+                  aria-label={`Add ${f.productName} to 3-pack${n ? `, ${n} selected` : ''}`}
+                >
                   {n > 0 && <span className="count">{n}</span>}
                   <img src={f.images.thumb} alt="" />
                   <span className="nm">{f.productName}</span>
@@ -121,7 +142,17 @@ export const ThreePackBuilder = () => {
             </label>
             <div className="sizes" id="bundle-size" role="group" aria-label="Packet size for the 3-pack">
               {DEMO_SIZES.slice(0, 3).map((s) => (
-                <button key={s.size} aria-pressed={size === s.size} onClick={() => setSize(s.size)} style={{ borderColor: '#fff', color: size === s.size ? '#181512' : '#fff', background: size === s.size ? '#fff' : 'transparent', padding: '6px 12px' }}>
+                <button
+                  key={s.size}
+                  aria-pressed={size === s.size}
+                  onClick={() => setSize(s.size)}
+                  style={{
+                    borderColor: '#fff',
+                    color: size === s.size ? '#181512' : '#fff',
+                    background: size === s.size ? '#fff' : 'transparent',
+                    padding: '6px 12px',
+                  }}
+                >
                   {s.size}
                 </button>
               ))}
@@ -144,11 +175,24 @@ export const ThreePackBuilder = () => {
                         onClick={() => setReplaceIdx(replaceIdx === i ? null : i)}
                         aria-label={`Slot ${i + 1}: ${f.productName}. ${replaceIdx === i ? 'Choose a flavor to replace it' : 'Replace'}`}
                         aria-pressed={replaceIdx === i}
-                        style={{ position: 'absolute', inset: 0, background: 'none', border: 0, padding: 0, cursor: 'pointer', outline: replaceIdx === i ? '2px dashed var(--brand-gold)' : undefined, borderRadius: 12 }}
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          background: 'none',
+                          border: 0,
+                          padding: 0,
+                          cursor: 'pointer',
+                          outline: replaceIdx === i ? '2px dashed var(--brand-gold)' : undefined,
+                          borderRadius: 12,
+                        }}
                       >
                         <img ref={(el) => (slotImgs.current[i] = el)} className="placed" src={f.images.front} alt="" />
                       </button>
-                      <button className="remove" onClick={() => onRemove(i)} aria-label={`Remove ${f.productName} from slot ${i + 1}`}>
+                      <button
+                        className="remove"
+                        onClick={() => onRemove(i)}
+                        aria-label={`Remove ${f.productName} from slot ${i + 1}`}
+                      >
                         <X size={14} />
                       </button>
                       {replaceIdx === i && <span className="replace-hint">Pick a new flavor</span>}
@@ -165,15 +209,29 @@ export const ThreePackBuilder = () => {
             <span className="price" aria-label="Bundle price">
               {formatMoney(price)}
             </span>
-            <button className="icon-btn" style={{ width: 40, height: 40 }} onClick={() => { reset(); setReplaceIdx(null); }} disabled={!count} aria-label="Reset selection">
+            <button
+              className="icon-btn"
+              style={{ width: 40, height: 40 }}
+              onClick={() => {
+                reset();
+                setReplaceIdx(null);
+              }}
+              disabled={!count}
+              aria-label="Reset selection"
+            >
               <RotateCcw size={16} />
             </button>
-            <button className={`btn builder-cta ${complete ? 'btn-light' : 'btn-red'}`} onClick={onAdd} disabled={!complete}>
+            <button
+              className={`btn builder-cta ${complete ? 'btn-light' : 'btn-red'}`}
+              onClick={onAdd}
+              disabled={!complete}
+            >
               <ShoppingBasket size={16} /> {complete ? 'Add 3-pack to basket' : `Pick ${3 - count} more`}
             </button>
           </div>
           <p className="note" style={{ textAlign: 'center', marginTop: 10, color: '#fff' }}>
-            Bundle price = sum of the three packet prices{STORE.bundleDiscount ? ' minus the approved bundle discount' : ' (no bundle discount configured)'}.
+            Bundle price = sum of the three packet prices
+            {STORE.bundleDiscount ? ' minus the approved bundle discount' : ' (no bundle discount configured)'}.
           </p>
         </div>
       </div>

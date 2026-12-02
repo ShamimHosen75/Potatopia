@@ -13,8 +13,16 @@ gsap.registerPlugin(ScrollTrigger);
 
 const FILTERS = [
   { id: 'all', label: 'All', match: () => true },
-  { id: 'classic', label: 'Classic & Tangy', match: (id: string) => ['golden-classic', 'ocean-tang', 'garden-cream'].includes(id) },
-  { id: 'bbq', label: 'Smoky & BBQ', match: (id: string) => ['smokehouse-bbq', 'sweet-heat-bbq', 'ultimate-mix'].includes(id) },
+  {
+    id: 'classic',
+    label: 'Classic & Tangy',
+    match: (id: string) => ['golden-classic', 'ocean-tang', 'garden-cream'].includes(id),
+  },
+  {
+    id: 'bbq',
+    label: 'Smoky & BBQ',
+    match: (id: string) => ['smokehouse-bbq', 'sweet-heat-bbq', 'ultimate-mix'].includes(id),
+  },
   { id: 'cheese', label: 'Cheesy', match: (id: string) => ['cheddar-melt', 'golden-grilled-cheese'].includes(id) },
   { id: 'hot', label: 'Hot', match: (id: string) => ['inferno-crunch', 'sweet-heat-bbq'].includes(id) },
 ];
@@ -44,7 +52,13 @@ export const FlavorCollection = () => {
   }, [reduced]);
 
   return (
-    <section id="flavors" className="section collection" data-nav-tone="light" data-nav="flavors" aria-labelledby="flavors-title">
+    <section
+      id="flavors"
+      className="section collection"
+      data-nav-tone="light"
+      data-nav="flavors"
+      aria-labelledby="flavors-title"
+    >
       <div className="section-head">
         <div>
           <p className="eyebrow">02 — The full line-up</p>
@@ -73,11 +87,25 @@ export const FlavorCollection = () => {
             <article
               key={p.id}
               className="flavor-card"
-              style={{ ['--card-bg' as string]: f.theme.bg, ['--card-bg2' as string]: f.theme.bg2, ['--card-text' as string]: f.theme.text }}
+              style={{
+                ['--card-bg' as string]: f.theme.bg,
+                ['--card-bg2' as string]: f.theme.bg2,
+                ['--card-text' as string]: f.theme.text,
+              }}
             >
               <h3>{f.flavorName}</h3>
-              <button className="bag" onClick={() => openQuickView(p.id)} aria-label={`View ${p.name}`} style={{ background: 'none', border: 0, cursor: 'pointer', padding: 0, color: 'inherit' }}>
-                <img src={f.images.front} alt={`${p.name} ${f.flavorName} potato chips packet`} loading="lazy" decoding="async" />
+              <button
+                className="bag"
+                onClick={() => openQuickView(p.id)}
+                aria-label={`View ${p.name}`}
+                style={{ background: 'none', border: 0, cursor: 'pointer', padding: 0, color: 'inherit' }}
+              >
+                <img
+                  src={f.images.front}
+                  alt={`${p.name} ${f.flavorName} potato chips packet`}
+                  loading="lazy"
+                  decoding="async"
+                />
               </button>
               <div className="meta">
                 <span>

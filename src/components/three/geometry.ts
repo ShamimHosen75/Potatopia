@@ -39,7 +39,7 @@ export const createChipGeometry = (seed = 1, rings = 6, segments = 30): THREE.Bu
   const uvs: number[] = [];
   const idx: number[] = [];
   let s = seed * 9301 + 49297;
-  const rand = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  const rand = () => (s = (s * 9301 + 49297) % 233280) / 233280;
   const rim = Array.from({ length: segments }, () => 0.86 + rand() * 0.22);
   verts.push(0, 0, 0);
   uvs.push(0.5, 0.5);
@@ -86,7 +86,7 @@ export const getChipTexture = (): THREE.CanvasTexture => {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 256, 256);
   let s = 7;
-  const rand = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const rand = () => (s = (s * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 160; i++) {
     ctx.fillStyle = rand() > 0.5 ? 'rgba(150,70,20,0.55)' : 'rgba(255,245,200,0.5)';
     ctx.beginPath();
@@ -101,7 +101,11 @@ export const getChipTexture = (): THREE.CanvasTexture => {
 /** Glass bowl as a closed lathe profile (outer wall, rounded rim, inner wall). */
 export const createBowlGeometry = (radius = 1.5, height = 1.05, wall = 0.05): THREE.LatheGeometry => {
   const pts: THREE.Vector2[] = [];
-  const outer = (t: number) => new THREE.Vector2(0.55 + (radius - 0.55) * Math.sin((t * Math.PI) / 2), height * (1 - Math.cos((t * Math.PI) / 2)) * 0.98);
+  const outer = (t: number) =>
+    new THREE.Vector2(
+      0.55 + (radius - 0.55) * Math.sin((t * Math.PI) / 2),
+      height * (1 - Math.cos((t * Math.PI) / 2)) * 0.98,
+    );
   pts.push(new THREE.Vector2(0.001, 0));
   pts.push(new THREE.Vector2(0.5, 0));
   for (let i = 0; i <= 24; i++) pts.push(outer(i / 24));

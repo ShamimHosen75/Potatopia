@@ -6,16 +6,8 @@ export default defineConfig({
   plugins: [react()],
   build: {
     target: 'es2020',
-    chunkSizeWarningLimit: 900,
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          three: ['three'],
-          r3f: ['@react-three/fiber', '@react-three/drei'],
-          gsap: ['gsap'],
-        },
-      },
-    },
+    // three/r3f/drei are only pulled in by lazily imported scenes.
+    chunkSizeWarningLimit: 1300,
   },
   test: {
     environment: 'jsdom',

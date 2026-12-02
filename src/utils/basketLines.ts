@@ -5,12 +5,24 @@ import { clampQuantity } from './pricing.ts';
 
 export const productKey = (productId: string, variantId: string) => `p:${productId}:${variantId}`;
 /** Order-sensitive key: the same flavors in a different slot order are a different visual bundle. */
-export const bundleKey = (slots: readonly BundleSlot[]) => `b:${slots.map((s) => `${s.productId}@${s.variantId}`).join('|')}`;
+export const bundleKey = (slots: readonly BundleSlot[]) =>
+  `b:${slots.map((s) => `${s.productId}@${s.variantId}`).join('|')}`;
 
 const slotSchema = z.object({ productId: z.string(), variantId: z.string() });
 const lineSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('product'), key: z.string(), productId: z.string(), variantId: z.string(), quantity: z.number() }),
-  z.object({ kind: z.literal('bundle'), key: z.string(), slots: z.tuple([slotSchema, slotSchema, slotSchema]), quantity: z.number() }),
+  z.object({
+    kind: z.literal('product'),
+    key: z.string(),
+    productId: z.string(),
+    variantId: z.string(),
+    quantity: z.number(),
+  }),
+  z.object({
+    kind: z.literal('bundle'),
+    key: z.string(),
+    slots: z.tuple([slotSchema, slotSchema, slotSchema]),
+    quantity: z.number(),
+  }),
 ]);
 
 /** Validate basket data restored from LocalStorage; drops anything unknown or malformed. */

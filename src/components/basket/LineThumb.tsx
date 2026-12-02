@@ -16,7 +16,14 @@ export const LineThumb = ({ line }: { line: BasketLine }) => {
     <div className="thumb bundle" style={{ background: '#181512' }}>
       {line.slots.map((s, i) => {
         const f = FLAVOR_BY_ID[getProduct(s.productId)!.flavorId];
-        return <img key={i} src={f.images.thumb} alt="" style={{ left: 4 + i * 14, top: 12 + (i % 2) * 6, transform: `rotate(${(i - 1) * 8}deg)` }} />;
+        return (
+          <img
+            key={i}
+            src={f.images.thumb}
+            alt=""
+            style={{ left: 4 + i * 14, top: 12 + (i % 2) * 6, transform: `rotate(${(i - 1) * 8}deg)` }}
+          />
+        );
       })}
     </div>
   );

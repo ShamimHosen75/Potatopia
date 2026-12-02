@@ -62,7 +62,9 @@ export const PickYourCrunch = () => {
             crunch.
           </h2>
         </div>
-        <p className="section-sub">Drag the rail to browse. Tap a bag to flip it and see the back. Hit + to add it to your basket.</p>
+        <p className="section-sub">
+          Drag the rail to browse. Tap a bag to flip it and see the back. Hit + to add it to your basket.
+        </p>
       </div>
       <div className="rail">
         <div
@@ -105,13 +107,28 @@ export const PickYourCrunch = () => {
                 <span className="name">{f.flavorName}</span>
                 <span className="row">
                   <span>{formatMoney(v.price)}</span>
-                  <button className="icon-btn" style={{ width: 30, height: 30 }} onClick={() => setFlipped((s) => ({ ...s, [p.id]: !s[p.id] }))} aria-label={`Flip ${p.name}`}>
+                  <button
+                    className="icon-btn"
+                    style={{ width: 30, height: 30 }}
+                    onClick={() => setFlipped((s) => ({ ...s, [p.id]: !s[p.id] }))}
+                    aria-label={`Flip ${p.name}`}
+                  >
                     <RefreshCw size={13} />
                   </button>
-                  <button className="icon-btn" style={{ width: 30, height: 30 }} onClick={() => openQuickView(p.id)} aria-label={`Quick view ${p.name}`}>
+                  <button
+                    className="icon-btn"
+                    style={{ width: 30, height: 30 }}
+                    onClick={() => openQuickView(p.id)}
+                    aria-label={`Quick view ${p.name}`}
+                  >
                     <Eye size={13} />
                   </button>
-                  <button className="icon-btn" style={{ width: 30, height: 30, background: '#181512', color: '#fff', borderColor: '#181512' }} onClick={() => addToBasket(p.id)} aria-label={`Add ${p.name} to basket`}>
+                  <button
+                    className="icon-btn"
+                    style={{ width: 30, height: 30, background: '#181512', color: '#fff', borderColor: '#181512' }}
+                    onClick={() => addToBasket(p.id)}
+                    aria-label={`Add ${p.name} to basket`}
+                  >
                     <Plus size={14} />
                   </button>
                 </span>

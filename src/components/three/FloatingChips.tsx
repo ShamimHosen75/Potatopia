@@ -14,7 +14,7 @@ interface Props {
 
 const rand = (seed: number) => {
   let s = seed;
-  return () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
 };
 
 /** Instanced floating chips: one draw call, deterministic layout. */

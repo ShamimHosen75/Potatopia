@@ -47,21 +47,45 @@ export const ChipsPouring = () => {
     replay.current = gsap.fromTo(
       progress,
       { current: 0 },
-      { current: 1, duration: 5.5, ease: 'none', onUpdate: () => setStage(Math.min(4, Math.floor(progress.current * 5))) },
+      {
+        current: 1,
+        duration: 5.5,
+        ease: 'none',
+        onUpdate: () => setStage(Math.min(4, Math.floor(progress.current * 5))),
+      },
     );
   };
 
   const fallback = (
     <div className="pour-fallback" aria-hidden>
       <div style={{ position: 'relative', width: 'min(520px, 80vw)' }}>
-        <img src={flavor.images.front} alt="" style={{ position: 'absolute', width: '34%', right: '-6%', bottom: '18%', transform: 'rotate(-118deg)', filter: 'drop-shadow(0 20px 20px rgba(0,0,0,.3))' }} />
+        <img
+          src={flavor.images.front}
+          alt=""
+          style={{
+            position: 'absolute',
+            width: '34%',
+            right: '-6%',
+            bottom: '18%',
+            transform: 'rotate(-118deg)',
+            filter: 'drop-shadow(0 20px 20px rgba(0,0,0,.3))',
+          }}
+        />
         <img src="/images/fallbacks/bowl.svg" alt="" className="bowl" style={{ width: '100%' }} />
       </div>
     </div>
   );
 
   return (
-    <section id="story" ref={outer} className="pour" data-nav-tone="light" data-nav="story" style={{ height: mobile ? '240vh' : '300vh' }} aria-labelledby="pour-title">
+    <section
+      id="story"
+      ref={outer}
+      className="pour"
+      data-nav-tone="light"
+      data-nav="story"
+      style={{ height: mobile ? '240vh' : '300vh' }}
+      aria-labelledby="pour-title"
+    >
       <div ref={pin} className="pour-pin" style={{ position: 'sticky', top: 0 }}>
         {webgl ? (
           <SceneErrorBoundary fallback={fallback}>

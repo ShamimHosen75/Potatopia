@@ -40,7 +40,7 @@ export const computeLayout = (vw: number, vh: number): HeroLayout => {
     };
   }
   // Fit height: the packet + title must fit in the viewport.
-  const bagWidth = Math.min(vw * 0.155, vh * 0.385 * (600 / 880) * 1.45);
+  const bagWidth = Math.min(vw * 0.155, vh * 0.25);
   const unit = bagWidth / 175; // reference packet width at 1128px
   return {
     bagWidth,

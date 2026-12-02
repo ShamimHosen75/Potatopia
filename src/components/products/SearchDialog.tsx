@@ -27,7 +27,14 @@ export const SearchDialog = () => {
         <label htmlFor="search-input" className="sr-only">
           Search flavors
         </label>
-        <input id="search-input" data-autofocus placeholder="Search flavors, e.g. cheese, chilli, BBQ" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" />
+        <input
+          id="search-input"
+          data-autofocus
+          placeholder="Search flavors, e.g. cheese, chilli, BBQ"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          autoComplete="off"
+        />
         <ul className="search-results" aria-live="polite">
           {results.map((p) => {
             const f = FLAVOR_BY_ID[p.flavorId];
@@ -47,7 +54,11 @@ export const SearchDialog = () => {
               </li>
             );
           })}
-          {!results.length && <li className="note" style={{ padding: 12 }}>No flavors match “{q}”.</li>}
+          {!results.length && (
+            <li className="note" style={{ padding: 12 }}>
+              No flavors match “{q}”.
+            </li>
+          )}
         </ul>
       </div>
     </>

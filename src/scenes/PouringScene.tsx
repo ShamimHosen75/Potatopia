@@ -5,7 +5,13 @@ import { ContactShadows } from '@react-three/drei';
 import type { Flavor } from '../types/index.ts';
 import { ChipBagModel } from '../components/three/ChipBagModel.tsx';
 import { LightingRig } from '../components/three/LightingRig.tsx';
-import { BAG_H, bowlInnerRadius, createBowlGeometry, createChipGeometry, getChipTexture } from '../components/three/geometry.ts';
+import {
+  BAG_H,
+  bowlInnerRadius,
+  createBowlGeometry,
+  createChipGeometry,
+  getChipTexture,
+} from '../components/three/geometry.ts';
 
 export interface PourProgress {
   current: number;
@@ -23,12 +29,12 @@ const ease = (t: number) => t * t * (3 - 2 * t);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** Deterministic bag choreography as a pure function of progress (safe for reverse scrolling). */
-export const bagPose = (p: number) => {
+const bagPose = (p: number) => {
   const enter = ease(clamp01(p / 0.18));
   const tilt = ease(clamp01((p - 0.16) / 0.14));
   const back = ease(clamp01((p - 0.8) / 0.15));
   const x = lerp(lerp(-7.5, 1.55, enter), 2.75, back);
-  const y = lerp(lerp(0.4, 3.15, enter), BAG_H * BAG_SCALE * 0.5 + 0.02, back);
+  const y = lerp(lerp(0.4, 2.85, enter), BAG_H * BAG_SCALE * 0.5 + 0.02, back);
   const z = lerp(lerp(0.6, 0, enter), 0.4, back);
   const shake = p > POUR_START && p < POUR_END ? Math.sin(p * 220) * 0.03 : 0;
   const rz = lerp(lerp(lerp(0.25, 0.35, enter), 2.2, tilt) + shake, -0.08, back);
@@ -43,7 +49,7 @@ const mouthOf = (pose: ReturnType<typeof bagPose>) => {
 
 const rand = (seed: number) => {
   let s = seed;
-  return () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
 };
 
 const Bag = ({ flavor, progress }: { flavor: Flavor; progress: PourProgress }) => {
@@ -66,7 +72,9 @@ const PouringChips = ({ count, progress }: { count: number; progress: PourProgre
     return Array.from({ length: count }, (_, i) => {
       const f = i / count;
       const y = 0.1 + f * 0.95 + r() * 0.06;
-      const limit = bowlInnerRadius(Math.min(y, BOWL_H * 0.96), BOWL_R, BOWL_H) * (y > 0.9 ? Math.max(0.25, 1 - (y - 0.9) * 3.2) : 0.86);
+      const limit =
+        bowlInnerRadius(Math.min(y, BOWL_H * 0.96), BOWL_R, BOWL_H) *
+        (y > 0.9 ? Math.max(0.25, 1 - (y - 0.9) * 3.2) : 0.86);
       const a = r() * Math.PI * 2;
       const rr = Math.sqrt(r()) * limit;
       return {
@@ -117,9 +125,28 @@ const GlassBowl = ({ simple }: { simple: boolean }) => {
     <group>
       <mesh geometry={geo} renderOrder={2}>
         {simple ? (
-          <meshStandardMaterial color="#ffffff" transparent opacity={0.22} roughness={0.05} metalness={0.1} side={THREE.DoubleSide} depthWrite={false} />
+          <meshStandardMaterial
+            color="#ffffff"
+            transparent
+            opacity={0.22}
+            roughness={0.05}
+            metalness={0.1}
+            side={THREE.DoubleSide}
+            depthWrite={false}
+          />
         ) : (
-          <meshPhysicalMaterial color="#ffffff" transmission={1} thickness={0.25} roughness={0.04} ior={1.42} clearcoat={1} clearcoatRoughness={0.05} attenuationColor="#fff6e2" attenuationDistance={4} side={THREE.DoubleSide} />
+          <meshPhysicalMaterial
+            color="#ffffff"
+            transmission={1}
+            thickness={0.12}
+            roughness={0.02}
+            ior={1.3}
+            metalness={0}
+            envMapIntensity={0.6}
+            specularIntensity={0.6}
+            transparent
+            opacity={1}
+          />
         )}
       </mesh>
       <mesh position={[0, BOWL_H + 0.006, 0]} rotation={[Math.PI / 2, 0, 0]}>
@@ -166,19 +193,29 @@ const Table = () => {
   );
 };
 
-export default function PouringScene({ flavor, progress, active, mobile }: { flavor: Flavor; progress: PourProgress; active: boolean; mobile: boolean }) {
+export default function PouringScene({
+  flavor,
+  progress,
+  active,
+  mobile,
+}: {
+  flavor: Flavor;
+  progress: PourProgress;
+  active: boolean;
+  mobile: boolean;
+}) {
   return (
     <Canvas
       className="pour-canvas"
       frameloop={active ? 'always' : 'never'}
       dpr={[1, mobile ? 1.5 : 2]}
-      camera={{ position: [0, 2.6, mobile ? 11 : 8.2], fov: 34 }}
+      camera={{ position: [0, 2.6, mobile ? 12 : 8.2], fov: 34 }}
       onCreated={({ camera }) => camera.lookAt(0.4, 1.35, 0)}
       gl={{ alpha: true, antialias: true }}
     >
       <LightingRig warm />
       <Table />
-      <group position={[mobile ? 0 : 0.6, 0, 0]}>
+      <group position={[mobile ? 0.15 : 0.6, 0, 0]} scale={mobile ? 0.72 : 1}>
         <GlassBowl simple={mobile} />
         <PouringChips count={mobile ? 40 : 72} progress={progress} />
         <Suspense fallback={null}>

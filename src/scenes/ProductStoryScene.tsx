@@ -40,7 +40,7 @@ const Bag = ({ flavor, progress }: { flavor: Flavor; progress: StoryProgress }) 
     g.rotation.z = THREE.MathUtils.damp(g.rotation.z, interp(p, ROT_Z), 6, 1 / 60);
     g.rotation.x = Math.sin(t * 0.7) * 0.05 - pointer.y * 0.08;
     g.position.y = interp(p, POS_Y) + Math.sin(t * 1.1) * 0.05;
-    g.scale.setScalar(interp(p, SCALE) * 1.9);
+    g.scale.setScalar(interp(p, SCALE) * 1.75);
   });
   return <ChipBagModel ref={ref} flavor={flavor} />;
 };
@@ -56,7 +56,13 @@ const Ingredients = ({ flavor, progress }: { flavor: Flavor; progress: StoryProg
     () =>
       kinds.map((_, i) => {
         const a = (i / kinds.length) * Math.PI * 2 + 0.4;
-        return { x: Math.cos(a) * (2.3 + (i % 3) * 0.4), y: Math.sin(a) * 1.5, z: (i % 2 ? 0.4 : -1), appear: 0.25 + (i / kinds.length) * 0.5, s: 0.3 + (i % 3) * 0.08 };
+        return {
+          x: Math.cos(a) * (2.3 + (i % 3) * 0.4),
+          y: Math.sin(a) * 1.5,
+          z: i % 2 ? 0.4 : -1,
+          appear: 0.25 + (i / kinds.length) * 0.5,
+          s: 0.3 + (i % 3) * 0.08,
+        };
       }),
     [kinds],
   );
@@ -66,7 +72,11 @@ const Ingredients = ({ flavor, progress }: { flavor: Flavor; progress: StoryProg
       const s = slots[i];
       const k = THREE.MathUtils.clamp((p - s.appear) / 0.12, 0, 1);
       const out = p > 0.92 ? 1 + (p - 0.92) * 6 : 1;
-      c.position.set(s.x * (0.6 + 0.4 * k) * out, s.y * (0.6 + 0.4 * k) * out + Math.sin(clock.elapsedTime + i) * 0.06, s.z);
+      c.position.set(
+        s.x * (0.6 + 0.4 * k) * out,
+        s.y * (0.6 + 0.4 * k) * out + Math.sin(clock.elapsedTime + i) * 0.06,
+        s.z,
+      );
       c.scale.setScalar(s.s * k);
       c.visible = k > 0.01;
     });
@@ -88,13 +98,23 @@ const Ingredients = ({ flavor, progress }: { flavor: Flavor; progress: StoryProg
   );
 };
 
-export default function ProductStoryScene({ flavor, progress, active, mobile }: { flavor: Flavor; progress: StoryProgress; active: boolean; mobile: boolean }) {
+export default function ProductStoryScene({
+  flavor,
+  progress,
+  active,
+  mobile,
+}: {
+  flavor: Flavor;
+  progress: StoryProgress;
+  active: boolean;
+  mobile: boolean;
+}) {
   return (
     <Canvas
       className="story-canvas"
       frameloop={active ? 'always' : 'never'}
       dpr={[1, mobile ? 1.5 : 2]}
-      camera={{ position: [0, 0, 6.2], fov: 35 }}
+      camera={{ position: [0, mobile ? -0.6 : 0, mobile ? 9 : 6.2], fov: 35 }}
       gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
     >
       <LightingRig />

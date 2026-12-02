@@ -27,7 +27,10 @@ export const CheckoutDialog = () => {
   const [message, setMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const zone = DELIVERY_ZONES.find((z) => z.id === DEFAULT_ZONE_ID)!;
-  const { register, handleSubmit, formState } = useForm<CheckoutForm>({ resolver: zodResolver(checkoutSchema), mode: 'onTouched' });
+  const { register, handleSubmit, formState } = useForm<CheckoutForm>({
+    resolver: zodResolver(checkoutSchema),
+    mode: 'onTouched',
+  });
   const onClose = () => {
     setMessage(null);
     setCopied(false);
@@ -72,10 +75,18 @@ export const CheckoutDialog = () => {
                 <p className="alert ok" role="status">
                   Your order details are ready. Send your WhatsApp message to request order confirmation.
                 </p>
-                <pre className="msg-preview" aria-label="Order message preview">{message}</pre>
+                <pre className="msg-preview" aria-label="Order message preview">
+                  {message}
+                </pre>
                 <div className="cta-row">
                   {wa ? (
-                    <a className="btn btn-whatsapp" href={wa} target="_blank" rel="noreferrer" onClick={() => track('whatsapp_order_click', { value: t.subtotal / 100 })}>
+                    <a
+                      className="btn btn-whatsapp"
+                      href={wa}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => track('whatsapp_order_click', { value: t.subtotal / 100 })}
+                    >
                       Open WhatsApp to send
                     </a>
                   ) : null}
@@ -88,10 +99,15 @@ export const CheckoutDialog = () => {
                 </div>
                 {!wa && (
                   <p className="alert" role="note">
-                    The Potatopia WhatsApp number has not been configured on this site yet, so the message cannot be opened in WhatsApp automatically. Copy your order details and send them through the official Potatopia channel.
+                    The Potatopia WhatsApp number has not been configured on this site yet, so the message cannot be
+                    opened in WhatsApp automatically. Copy your order details and send them through the official
+                    Potatopia channel.
                   </p>
                 )}
-                <p className="note">Nothing has been charged or submitted. Potatopia confirms availability, delivery charge and final total when they reply.</p>
+                <p className="note">
+                  Nothing has been charged or submitted. Potatopia confirms availability, delivery charge and final
+                  total when they reply.
+                </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} noValidate>
@@ -103,7 +119,14 @@ export const CheckoutDialog = () => {
                   </label>
                   <label className="field" data-invalid={!!err('phone')}>
                     Phone number
-                    <input type="tel" autoComplete="tel" inputMode="tel" placeholder="01XXXXXXXXX" {...register('phone')} aria-invalid={!!err('phone')} />
+                    <input
+                      type="tel"
+                      autoComplete="tel"
+                      inputMode="tel"
+                      placeholder="01XXXXXXXXX"
+                      {...register('phone')}
+                      aria-invalid={!!err('phone')}
+                    />
                     {err('phone') && <span className="err">{err('phone')}</span>}
                   </label>
                   <label className="field" data-invalid={!!err('district')}>
@@ -118,7 +141,12 @@ export const CheckoutDialog = () => {
                   </label>
                   <label className="field full" data-invalid={!!err('address')}>
                     Complete delivery address
-                    <textarea rows={3} autoComplete="street-address" {...register('address')} aria-invalid={!!err('address')} />
+                    <textarea
+                      rows={3}
+                      autoComplete="street-address"
+                      {...register('address')}
+                      aria-invalid={!!err('address')}
+                    />
                     {err('address') && <span className="err">{err('address')}</span>}
                   </label>
                   <label className="field full">
@@ -126,21 +154,39 @@ export const CheckoutDialog = () => {
                     <textarea rows={2} {...register('notes')} />
                   </label>
                 </div>
-                <p className="label" style={{ margin: '18px 0 8px' }}>Payment method</p>
+                <p className="label" style={{ margin: '18px 0 8px' }}>
+                  Payment method
+                </p>
                 <label className="pay-option">
                   <input type="radio" name="pay" defaultChecked readOnly /> Cash on Delivery
                 </label>
                 <button className="btn btn-red" type="submit" style={{ marginTop: 18, width: '100%' }}>
                   Prepare WhatsApp order
                 </button>
-                {!isWhatsappConfigured() && <p className="note" style={{ marginTop: 8 }}>WhatsApp number not configured yet. You will be able to copy your order details.</p>}
+                {!isWhatsappConfigured() && (
+                  <p className="note" style={{ marginTop: 8 }}>
+                    WhatsApp number not configured yet. You will be able to copy your order details.
+                  </p>
+                )}
               </form>
             )}
           </div>
           <div className="summary">
-            <p className="label" style={{ marginTop: 0 }}>Order summary</p>
+            <p className="label" style={{ marginTop: 0 }}>
+              Order summary
+            </p>
             {lines.map((l) => (
-              <div key={l.key} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '10px 0', borderBottom: '1px solid var(--border-color)', fontSize: 14 }}>
+              <div
+                key={l.key}
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  gap: 12,
+                  padding: '10px 0',
+                  borderBottom: '1px solid var(--border-color)',
+                  fontSize: 14,
+                }}
+              >
                 <span>
                   <strong>{l.kind === 'product' ? getProduct(l.productId)?.name : 'Custom 3-Pack'}</strong>
                   <br />
@@ -154,12 +200,30 @@ export const CheckoutDialog = () => {
               </div>
             ))}
             <div className="totals" style={{ marginTop: 14 }}>
-              <div><span>Subtotal</span><span>{formatMoney(t.subtotal)}</span></div>
-              <div><span>Delivery</span><span>{t.delivery === null ? 'To be confirmed' : formatMoney(t.delivery)}</span></div>
-              <div className="grand"><span>Estimated total</span><span>{formatMoney(t.total)}{t.delivery === null ? ' + delivery' : ''}</span></div>
-              <div><span>Payment</span><span>Cash on Delivery</span></div>
+              <div>
+                <span>Subtotal</span>
+                <span>{formatMoney(t.subtotal)}</span>
+              </div>
+              <div>
+                <span>Delivery</span>
+                <span>{t.delivery === null ? 'To be confirmed' : formatMoney(t.delivery)}</span>
+              </div>
+              <div className="grand">
+                <span>Estimated total</span>
+                <span>
+                  {formatMoney(t.total)}
+                  {t.delivery === null ? ' + delivery' : ''}
+                </span>
+              </div>
+              <div>
+                <span>Payment</span>
+                <span>Cash on Delivery</span>
+              </div>
             </div>
-            <p className="note" style={{ marginTop: 14 }}>Prices are demonstration data. Your details are only used to build the message and are not stored on this device.</p>
+            <p className="note" style={{ marginTop: 14 }}>
+              Prices are demonstration data. Your details are only used to build the message and are not stored on this
+              device.
+            </p>
           </div>
         </div>
       </div>

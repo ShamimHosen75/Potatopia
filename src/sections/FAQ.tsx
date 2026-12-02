@@ -19,7 +19,12 @@ export const FAQ = () => {
           return (
             <div className="faq-item" key={f.q} data-open={isOpen}>
               <h3 style={{ margin: 0 }}>
-                <button aria-expanded={isOpen} aria-controls={`faq-${i}`} id={`faq-q-${i}`} onClick={() => setOpen(isOpen ? null : i)}>
+                <button
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-${i}`}
+                  id={`faq-q-${i}`}
+                  onClick={() => setOpen(isOpen ? null : i)}
+                >
                   {f.q}
                   <span className="ico" aria-hidden>
                     <Plus size={14} />
